@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Golden Trio Challenge: Hogwarts House Cup</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 55%, #020617 100%);
+      min-height: 100vh;
+    }
+    .font-wizard {
+      font-family: 'Cinzel', serif;
+    }
+    .parchment-card {
+      background: linear-gradient(180deg, #fffdf7 0%, #fbf5e6 100%);
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.4s ease-in-out;
+    }
+    @keyframes pop {
+      0% { transform: scale(0.96); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: pop 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="text-slate-800 flex flex-col items-center justify-center p-4 md:p-6">
+
+  <div class="w-full max-w-2xl parchment-card rounded-3xl shadow-2xl border-2 border-amber-500/60 overflow-hidden">
+    
+    <!-- Top Hogwarts Header -->
+    <header class="bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-900 px-6 py-5 text-amber-50 border-b-2 border-amber-500/50 flex items-center justify-between gap-2">
+      <div>
+        <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-amber-300 bg-amber-500/15 border border-amber-400/30 px-2.5 py-0.5 rounded-full mb-1">
+          ⚡ Form 5 O.W.L.s • Theme of Friendship
+        </span>
+        <h1 class="font-wizard text-lg md:text-2xl font-extrabold tracking-wide text-amber-400">
+          The Golden Trio Challenge
+        </h1>
+      </div>
+      <div id="header-stats" class="hidden flex items-center gap-2.5 shrink-0">
+        <div class="bg-white/10 border border-amber-400/20 px-3 py-1.5 rounded-xl text-right">
+          <div id="display-class" class="text-[10px] font-bold uppercase tracking-wider text-amber-300">5 Ibnu Sina</div>
+          <div id="display-username" class="font-bold text-sm text-white truncate max-w-[100px]">Student</div>
+        </div>
+        <div class="bg-gradient-to-br from-amber-400 to-amber-500 text-slate-950 px-3.5 py-1.5 rounded-xl text-right shadow-md">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-950">House Pts</div>
+          <div id="display-score" class="font-extrabold text-sm">0 pts</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SCREEN 1: WIZARD LOGIN & GREAT HALL STANDINGS -->
+    <section id="screen-login" class="p-6 md:p-8 animate-pop">
+      <div class="text-center mb-6">
+        <div class="text-3xl mb-1">🪄✨</div>
+        <h2 class="font-wizard text-2xl font-extrabold text-slate-900">Enter the Chamber of Friendships</h2>
+        <p class="text-slate-600 text-sm mt-1">
+          20 O.W.L. Trials • Grammar & Vocabulary • <span class="font-bold text-amber-800">2 Wand Casts per Trial</span>
+        </p>
+      </div>
+
+      <!-- Magical Rules Box -->
+      <div class="grid grid-cols-3 gap-3 mb-6 text-center">
+        <div class="bg-amber-50 border border-amber-300/80 rounded-2xl p-3 shadow-xs">
+          <div class="font-wizard text-lg font-extrabold text-amber-900">20 Trials</div>
+          <div class="text-xs text-slate-600 font-medium">O.W.L. Tasks</div>
+        </div>
+        <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3 shadow-xs">
+          <div class="font-wizard text-lg font-extrabold text-rose-800">2x Casts</div>
+          <div class="text-xs text-slate-600 font-medium">Before Next Trial</div>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 shadow-xs">
+          <div class="font-wizard text-lg font-extrabold text-emerald-800">+10 / +5</div>
+          <div class="text-xs text-slate-600 font-medium">House Points</div>
+        </div>
+      </div>
+
+      <!-- Wizard Login Input + Class Selector -->
+      <form id="login-form" class="mb-8 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="username-input" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">
+              Wizard Username
+            </label>
+            <input
+              type="text"
+              id="username-input"
+              required
+              maxlength="20"
+              placeholder="e.g., Aiman_Potter"
+              class="w-full px-4 py-3.5 rounded-xl bg-white border-2 border-amber-300 focus:border-indigo-700 focus:outline-none text-slate-900 font-semibold transition"
+            />
+          </div>
+          <div>
+            <label for="class-select" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">
+              Select Form 5 Class
+            </label>
+            <select
+              id="class-select"
+              required
+              class="w-full px-4 py-3.5 rounded-xl bg-white border-2 border-amber-300 focus:border-indigo-700 focus:outline-none text-slate-900 font-semibold transition cursor-pointer"
+            >
+              <option value="" disabled selected>-- Choose Your Class --</option>
+              <option value="5 Ibnu Sina">5 Ibnu Sina</option>
+              <option value="5 Ibnu Khaldun">5 Ibnu Khaldun</option>
+              <option value="5 Al Batani">5 Al Batani</option>
+              <option value="5 Al Jabir">5 Al Jabir</option>
+              <option value="5 Ar Razi">5 Ar Razi</option>
+              <option value="5 Al Ghazali">5 Al Ghazali</option>
+              <option value="5 Al Farabi">5 Al Farabi</option>
+            </select>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full bg-gradient-to-r from-indigo-900 to-slate-900 hover:from-indigo-800 hover:to-slate-800 active:scale-[0.99] text-amber-300 border border-amber-400/50 font-wizard font-bold px-7 py-3.5 rounded-xl shadow-md transition cursor-pointer"
+        >
+          Cast Lumos & Enter Chamber →
+        </button>
+      </form>
+
+      <!-- Existing Users Leaderboard Preview -->
+      <div class="bg-amber-100/50 rounded-2xl p-5 border border-amber-300/70">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-wizard text-xs font-extrabold uppercase tracking-wider text-amber-950 flex items-center gap-2">
+            🏆 Great Hall House Cup Standings
+          </h3>
+          <span class="text-xs font-semibold text-amber-800/70">Form 5 Wizards</span>
+        </div>
+        <div id="login-leaderboard-list" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: ACTIVE GAMEPLAY -->
+    <section id="screen-game" class="hidden p-6 md:p-8">
+      <!-- Progress Bar -->
+      <div class="mb-6">
+        <div class="flex items-center justify-between text-xs font-bold text-slate-600 mb-2">
+          <span id="question-counter" class="font-wizard text-slate-900">Trial 1 of 20</span>
+          <span id="question-category" class="text-indigo-950 bg-amber-200/70 border border-amber-300 px-2.5 py-1 rounded-md">
+            Multiple Choice • Vocabulary
+          </span>
+        </div>
+        <div class="w-full h-2.5 bg-amber-200/60 rounded-full overflow-hidden border border-amber-300/50">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-amber-500 via-yellow-500 to-indigo-700 transition-all duration-300" style="width: 5%"></div>
+        </div>
+      </div>
+
+      <!-- Wand Casts (2x Attempts) Indicator -->
+      <div class="flex items-center justify-between bg-amber-100/60 border border-amber-300/80 rounded-2xl px-4 py-3 mb-6">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-950">Wand Casts Remaining:</span>
+        <div id="attempts-display" class="flex items-center gap-2"></div>
+      </div>
+
+      <!-- Question Prompt -->
+      <div id="question-card" class="mb-6">
+        <h2 id="question-text" class="text-lg md:text-xl font-bold text-slate-900 leading-relaxed"></h2>
+        <p id="question-hint" class="hidden text-sm text-amber-900/80 mt-2 italic"></p>
+      </div>
+
+      <!-- Interactive Answer Area -->
+      <div id="answer-area" class="mb-6"></div>
+
+      <!-- Immediate Feedback Banner -->
+      <div id="feedback-box" class="hidden rounded-2xl p-4 mb-6 border animate-pop">
+        <div class="flex items-start gap-3">
+          <div id="feedback-icon" class="text-2xl leading-none mt-0.5"></div>
+          <div class="flex-1">
+            <h4 id="feedback-title" class="font-extrabold text-sm"></h4>
+            <p id="feedback-message" class="text-sm mt-1 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <div class="flex items-center justify-between pt-3 border-t border-amber-200/80">
+        <span id="lock-notice" class="text-xs font-medium text-slate-500">
+          Cast the right spell or use both attempts to unlock the next chamber
+        </span>
+        <button
+          id="next-btn"
+          disabled
+          class="ml-auto px-6 py-3 rounded-xl font-wizard font-bold text-sm transition cursor-not-allowed bg-slate-200 text-slate-400"
+        >
+          Next Trial →
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: RESULTS & GREAT HALL RANKING -->
+    <section id="screen-results" class="hidden p-6 md:p-8 animate-pop">
+      <div class="text-center mb-6">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-amber-200/80 border-2 border-amber-400 text-3xl mb-3 shadow-sm">
+          🏆
+        </div>
+        <h2 class="font-wizard text-2xl font-extrabold text-slate-900">O.W.L. Trials Completed!</h2>
+        <p id="result-subtitle" class="text-slate-600 text-sm mt-1"></p>
+      </div>
+
+      <!-- Score Summary Cards -->
+      <div class="grid grid-cols-3 gap-3 mb-6 text-center">
+        <div class="bg-indigo-950 text-amber-300 border border-amber-400/50 rounded-2xl p-3.5">
+          <div id="final-score" class="font-wizard text-2xl font-extrabold">0</div>
+          <div class="text-xs font-semibold text-amber-100/80">House Points</div>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5">
+          <div id="final-correct" class="font-wizard text-2xl font-extrabold text-emerald-700">0/20</div>
+          <div class="text-xs font-semibold text-slate-600">Spells Mastered</div>
+        </div>
+        <div class="bg-amber-100 border border-amber-300 rounded-2xl p-3.5">
+          <div id="final-rank" class="font-wizard text-2xl font-extrabold text-amber-900">#1</div>
+          <div class="text-xs font-semibold text-slate-700">Hall Rank</div>
+        </div>
+      </div>
+
+      <!-- Overall Ranking Table -->
+      <div class="bg-amber-100/50 rounded-2xl p-5 border border-amber-300/80 mb-6">
+        <h3 class="font-wizard text-xs font-extrabold uppercase tracking-wider text-amber-950 mb-3">
+          🏆 Great Hall Overall Ranking (All Form 5 Classes)
+        </h3>
+        <div id="final-leaderboard-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+      </div>
+
+      <!-- Review Answers Accordion -->
+      <details class="bg-white border border-amber-300/80 rounded-2xl p-4 mb-6">
+        <summary class="font-bold text-sm text-indigo-900 cursor-pointer select-none">
+          📜 Inspect Your Pensieve Scroll (Correct vs Incorrect)
+        </summary>
+        <div id="review-list" class="mt-4 space-y-3 max-h-64 overflow-y-auto pr-1 text-sm"></div>
+      </details>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-col sm:flex-row gap-3">
+        <button
+          id="play-again-btn"
+          class="flex-1 bg-gradient-to-r from-indigo-950 to-slate-900 hover:from-indigo-900 hover:to-slate-800 text-amber-300 border border-amber-400/50 font-wizard font-bold py-3.5 px-6 rounded-xl shadow-md transition cursor-pointer"
+        >
+          Re-enter Chamber / Switch Wizard
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. QUESTION BANK (20 FORM 5 FRIENDSHIP TASKS)
+    // ==========================================
+    const QUESTIONS = [
+      // PART 1: MULTIPLE CHOICE (1-8)
+      {
+        id: 1,
+        type: 'mcq',
+        skill: 'Vocabulary • Idioms',
+        question: 'Even though Sarah and Maya moved to different universities, they always ________ to stay in touch.',
+        options: ['go out of their way', 'turn a blind eye', 'bite the bullet', 'hit the nail on the head'],
+        answer: 'go out of their way',
+        explanation: '"Go out of one\'s way" means to make a special effort to do something.'
+      },
+      {
+        id: 2,
+        type: 'mcq',
+        skill: 'Grammar • Conditionals',
+        question: 'If Aiman ________ about the misunderstanding earlier, he would have apologized to his best friend immediately.',
+        options: ['knew', 'knows', 'had known', 'would know'],
+        answer: 'had known',
+        explanation: 'Third Conditional structure: If + past perfect (had known), would have + past participle.'
+      },
+      {
+        id: 3,
+        type: 'mcq',
+        skill: 'Vocabulary • Collocations',
+        question: 'A healthy friendship requires ________ trust; without it, insecurities will eventually ruin the bond.',
+        options: ['mutual', 'divided', 'separate', 'unilateral'],
+        answer: 'mutual',
+        explanation: '"Mutual trust" refers to trust shared equally between two or more people.'
+      },
+      {
+        id: 4,
+        type: 'mcq',
+        skill: 'Grammar • Relative Clauses',
+        question: 'Chloe is the only friend in my circle ________ advice I truly rely on during a crisis.',
+        options: ['who', 'whom', 'whose', 'which'],
+        answer: 'whose',
+        explanation: '"Whose" is the possessive relative pronoun showing that the advice belongs to Chloe.'
+      },
+      {
+        id: 5,
+        type: 'mcq',
+        skill: 'Vocabulary • Phrasal Verbs',
+        question: 'After a heated argument over the group project, the two close friends sadly ________ and stopped speaking for months.',
+        options: ['fell out', 'fell through', 'fell behind', 'fell back'],
+        answer: 'fell out',
+        explanation: '"Fall out" means to have an argument and stop being friendly with someone.'
+      },
+      {
+        id: 6,
+        type: 'mcq',
+        skill: 'Grammar • Subject-Verb Agreement',
+        question: 'Neither Daniel nor his closest friends ________ willing to spread rumors about their classmates.',
+        options: ['is', 'was', 'are', 'has been'],
+        answer: 'are',
+        explanation: 'With "neither... nor", the verb agrees with the closer subject ("friends" = plural → "are").'
+      },
+      {
+        id: 7,
+        type: 'mcq',
+        skill: 'Vocabulary • Word Choice',
+        question: 'True friends are ________; they stand by you not only during your successes but also in your darkest moments.',
+        options: ['superficial', 'steadfast', 'fickle', 'indifferent'],
+        answer: 'steadfast',
+        explanation: '"Steadfast" means resolutely or dutifully firm, loyal, and unwavering.'
+      },
+      {
+        id: 8,
+        type: 'mcq',
+        skill: 'Grammar • Gerunds & Infinitives',
+        question: 'Despite ________ busy with SPM preparations, Mei Ling always makes time to listen to her friends\' problems.',
+        options: ['be', 'to be', 'being', 'been'],
+        answer: 'being',
+        explanation: 'Prepositions like "despite" must be followed by a gerund (-ing form: "being").'
+      },
+
+      // PART 2: TRUE OR FALSE (9-14)
+      {
+        id: 9,
+        type: 'tf',
+        skill: 'Vocabulary • Idioms',
+        question: 'Statement: "A \'fair-weather friend\' is someone who supports you only when things are going well and disappears when you face difficulties."',
+        hint: 'Is this definition True or False?',
+        answer: 'True',
+        explanation: 'Correct! A fair-weather friend is only around during good times.'
+      },
+      {
+        id: 10,
+        type: 'tf',
+        skill: 'Grammar • Prepositions',
+        question: 'Sentence: "Hafiz confided his deepest secrets on his childhood friend."',
+        hint: 'Is the preposition used in this sentence grammatically True (correct) or False (incorrect)?',
+        answer: 'False',
+        explanation: 'The correct preposition is "in" — you confide IN someone, not "on" someone.'
+      },
+      {
+        id: 11,
+        type: 'tf',
+        skill: 'Vocabulary • Nuance',
+        question: 'Statement: "An \'acquaintance\' is someone you share a deep, lifelong emotional bond with."',
+        hint: 'Is this statement True or False?',
+        answer: 'False',
+        explanation: 'An acquaintance is someone you know slightly, not a close or lifelong friend.'
+      },
+      {
+        id: 12,
+        type: 'tf',
+        skill: 'Grammar • Tense Consistency',
+        question: 'Sentence: "We have been best friends since we had met in Form 1."',
+        hint: 'Is this sentence grammatically True (correct) or False (incorrect)?',
+        answer: 'False',
+        explanation: 'After "since" indicating a starting point in the past, use Simple Past ("since we met"), not Past Perfect.'
+      },
+      {
+        id: 13,
+        type: 'tf',
+        skill: 'Vocabulary • Connotation',
+        question: 'Statement: "Having \'camaraderie\' with your teammates means sharing a strong sense of mutual trust and friendship."',
+        hint: 'Is this statement True or False?',
+        answer: 'True',
+        explanation: 'Camaraderie means mutual trust and friendship among people who spend time together.'
+      },
+      {
+        id: 14,
+        type: 'tf',
+        skill: 'Grammar • Modal Verbs',
+        question: 'Sentence: "You shouldn\'t have betrayed her trust like that; now she refuses to talk to you."',
+        hint: 'Is the modal verb structure used correctly here? (True or False)',
+        answer: 'True',
+        explanation: '"Shouldn\'t have + past participle" accurately expresses past regret or criticism.'
+      },
+
+      // PART 3: FILL IN THE BLANKS (15-20)
+      {
+        id: 15,
+        type: 'blank',
+        skill: 'Vocabulary • Word Formation',
+        question: 'Real friends value ________ (HONEST) above everything else, even when the truth is hard to hear.',
+        hint: 'Change the root word in brackets into the correct noun form.',
+        answer: 'honesty',
+        explanation: 'The noun form of "honest" is "honesty".'
+      },
+      {
+        id: 16,
+        type: 'blank',
+        skill: 'Grammar • Phrasal Verbs',
+        question: 'No matter how busy life gets, good friends always manage to pick ________ right where they left off.',
+        hint: 'Type the missing two-letter preposition to complete the idiom.',
+        answer: 'up',
+        explanation: '"Pick up where you left off" means to resume a friendship or activity smoothly after a break.'
+      },
+      {
+        id: 17,
+        type: 'blank',
+        skill: 'Vocabulary • Word Formation',
+        question: 'She showed great ________ (LOYAL) by defending her friend when everyone else was criticizing him.',
+        hint: 'Change the root word in brackets into the correct noun form.',
+        answer: 'loyalty',
+        explanation: 'The noun form of "loyal" is "loyalty".'
+      },
+      {
+        id: 18,
+        type: 'blank',
+        skill: 'Grammar • Reported Speech',
+        question: 'Jason promised that he ________ (will) always be there for me whenever I needed support.',
+        hint: 'Change the verb in brackets to match the past reporting verb "promised".',
+        answer: 'would',
+        explanation: 'In reported speech with a past reporting verb ("promised"), "will" shifts to "would".'
+      },
+      {
+        id: 19,
+        type: 'blank',
+        skill: 'Vocabulary • Contextual Cloze',
+        question: 'To ________ the ice at the new school, Priya offered to share her snacks with the girl sitting next to her.',
+        hint: 'Type one word to complete the common friendship idiom.',
+        answer: 'break',
+        explanation: '"Break the ice" means to do or say something to relieve tension and start a friendly conversation.'
+      },
+      {
+        id: 20,
+        type: 'blank',
+        skill: 'Grammar • Conjunctions',
+        question: '________ (Although / Unless) they have completely opposite personalities, Ryan and Kevin get along remarkably well.',
+        hint: 'Choose the correct conjunction from the brackets.',
+        answer: 'Although',
+        explanation: '"Although" introduces a contrast between having opposite personalities and getting along well.'
+      }
+    ];
+
+    // ==========================================
+    // 2. EXISTING WIZARDS & HOUSE CUP STORAGE
+    // ==========================================
+    const DEFAULT_USERS = [
+      { username: 'Hermione_Granger', studentClass: '5 Ibnu Sina', score: 190, correct: 19 },
+      { username: 'Cedric_Diggory', studentClass: '5 Ibnu Khaldun', score: 180, correct: 18 },
+      { username: 'Luna_Lovegood', studentClass: '5 Al Farabi', score: 170, correct: 17 },
+      { username: 'Harry_Potter', studentClass: '5 Al Batani', score: 160, correct: 17 },
+      { username: 'Ron_Weasley', studentClass: '5 Al Jabir', score: 145, correct: 15 },
+      { username: 'Draco_Malfoy', studentClass: '5 Ar Razi', score: 140, correct: 15 },
+      { username: 'Ginny_Weasley', studentClass: '5 Al Ghazali', score: 135, correct: 14 }
+    ];
+
+    const STORAGE_KEY = 'golden_trio_f5_classes_v2';
+
+    function getLeaderboard() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_USERS));
+        return [...DEFAULT_USERS];
+      }
+      return JSON.parse(saved);
+    }
+
+    function savePlayerScore(username, studentClass, score, correctCount) {
+      const board = getLeaderboard();
+      const existingIndex = board.findIndex(
+        u => u.username.toLowerCase() === username.toLowerCase() && u.studentClass === studentClass
+      );
+
+      if (existingIndex !== -1) {
+        if (score >= board[existingIndex].score) {
+          board[existingIndex].score = score;
+          board[existingIndex].correct = correctCount;
+        }
+      } else {
+        board.push({
+          username: username,
+          studentClass: studentClass,
+          score: score,
+          correct: correctCount
+        });
+      }
+
+      board.sort((a, b) => b.score - a.score || b.correct - a.correct);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(board));
+      return board;
+    }
+
+    // ==========================================
+    // 3. GAME STATE VARIABLES
+    // ==========================================
+    let currentUser = '';
+    let currentClass = '';
+    let currentIndex = 0;
+    let score = 0;
+    let correctCount = 0;
+    let attemptsLeft = 2;
+    let questionResolved = false;
+    let userHistory = [];
+
+    // ==========================================
+    // 4. DOM ELEMENTS
+    // ==========================================
+    const screenLogin = document.getElementById('screen-login');
+    const screenGame = document.getElementById('screen-game');
+    const screenResults = document.getElementById('screen-results');
+    const headerStats = document.getElementById('header-stats');
+
+    const loginForm = document.getElementById('login-form');
+    const usernameInput = document.getElementById('username-input');
+    const classSelect = document.getElementById('class-select');
+    const loginLeaderboardList = document.getElementById('login-leaderboard-list');
+
+    const displayUsername = document.getElementById('display-username');
+    const displayClass = document.getElementById('display-class');
+    const displayScore = document.getElementById('display-score');
+    const questionCounter = document.getElementById('question-counter');
+    const questionCategory = document.getElementById('question-category');
+    const progressBar = document.getElementById('progress-bar');
+    const attemptsDisplay = document.getElementById('attempts-display');
+    const questionText = document.getElementById('question-text');
+    const questionHint = document.getElementById('question-hint');
+    const answerArea = document.getElementById('answer-area');
+    const feedbackBox = document.getElementById('feedback-box');
+    const feedbackIcon = document.getElementById('feedback-icon');
+    const feedbackTitle = document.getElementById('feedback-title');
+    const feedbackMessage = document.getElementById('feedback-message');
+    const nextBtn = document.getElementById('next-btn');
+    const lockNotice = document.getElementById('lock-notice');
+
+    // ==========================================
+    // 5. RENDER GREAT HALL STANDINGS
+    // ==========================================
+    function renderLeaderboard(container, highlightUser = '', highlightClass = '') {
+      const board = getLeaderboard().sort((a, b) => b.score - a.score);
+      container.innerHTML = board.map((entry, idx) => {
+        const rank = idx + 1;
+        const isCurrent =
+          highlightUser &&
+          entry.username.toLowerCase() === highlightUser.toLowerCase() &&
+          entry.studentClass === highlightClass;
+        const medal = rank === 1 ? '🏆' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : `#${rank}`;
+
+        return `
+          <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm ${
+            isCurrent
+              ? 'bg-indigo-950 text-amber-100 font-bold border border-amber-400 shadow-sm'
+              : 'bg-white/90 border border-amber-200/70 text-slate-800'
+          }">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-7 text-center font-wizard font-extrabold shrink-0 ${isCurrent ? 'text-amber-400' : 'text-amber-800'}">${medal}</span>
+              <div class="truncate">
+                <span class="font-bold">${entry.username}</span>
+                <span class="ml-1.5 text-[11px] font-semibold px-2 py-0.5 rounded-full ${
+                  isCurrent ? 'bg-white/15 text-amber-200' : 'bg-amber-100 text-amber-900'
+                }">${entry.studentClass}</span>
+                ${isCurrent ? '<span class="ml-1 text-[10px] uppercase bg-amber-400 text-slate-950 font-extrabold px-1.5 py-0.5 rounded">You</span>' : ''}
+              </div>
+            </div>
+            <div class="flex items-center gap-3 shrink-0 ml-2">
+              <span class="text-xs ${isCurrent ? 'text-amber-200/70' : 'text-slate-400'}">${entry.correct}/20</span>
+              <span class="font-extrabold ${isCurrent ? 'text-amber-400' : 'text-indigo-900'}">${entry.score} pts</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    renderLeaderboard(loginLeaderboardList);
+
+    // ==========================================
+    // 6. START GAME & TRIAL RENDERING
+    // ==========================================
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = usernameInput.value.trim();
+      const selectedClass = classSelect.value;
+      if (!val || !selectedClass) return;
+
+      currentUser = val;
+      currentClass = selectedClass;
+      currentIndex = 0;
+      score = 0;
+      correctCount = 0;
+      userHistory = [];
+
+      displayUsername.textContent = currentUser;
+      displayClass.textContent = currentClass;
+      displayScore.textContent = '0 pts';
+
+      screenLogin.classList.add('hidden');
+      screenResults.classList.add('hidden');
+      screenGame.classList.remove('hidden');
+      headerStats.classList.remove('hidden');
+
+      loadQuestion();
+    });
+
+    function updateAttemptsUI() {
+      let html = '';
+      for (let i = 1; i <= 2; i++) {
+        if (i <= attemptsLeft) {
+          html += `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-950 text-amber-300 border border-amber-400/40 text-xs font-extrabold">🪄 Cast ${i}</span>`;
+        } else {
+          html += `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-200 text-slate-400 text-xs font-bold line-through">💨 Fizzled</span>`;
+        }
+      }
+      attemptsDisplay.innerHTML = html;
+    }
+
+    function loadQuestion() {
+      const q = QUESTIONS[currentIndex];
+      attemptsLeft = 2;
+      questionResolved = false;
+
+      questionCounter.textContent = `Trial ${currentIndex + 1} of ${QUESTIONS.length}`;
+      questionCategory.textContent = `${
+        q.type === 'mcq' ? 'Multiple Choice' : q.type === 'tf' ? 'True / False' : 'Fill in the Blank'
+      } • ${q.skill}`;
+      progressBar.style.width = `${((currentIndex + 1) / QUESTIONS.length) * 100}%`;
+
+      updateAttemptsUI();
+
+      questionText.textContent = q.question;
+      if (q.hint) {
+        questionHint.textContent = q.hint;
+        questionHint.classList.remove('hidden');
+      } else {
+        questionHint.classList.add('hidden');
+      }
+
+      feedbackBox.classList.add('hidden');
+      nextBtn.disabled = true;
+      nextBtn.className = 'ml-auto px-6 py-3 rounded-xl font-wizard font-bold text-sm transition cursor-not-allowed bg-slate-200 text-slate-400';
+      nextBtn.textContent = currentIndex === QUESTIONS.length - 1 ? 'Claim House Cup 🏆' : 'Next Trial →';
+      lockNotice.textContent = 'Cast the right spell or use both attempts to unlock the next chamber';
+      lockNotice.classList.remove('hidden');
+
+      answerArea.innerHTML = '';
+
+      if (q.type === 'mcq') {
+        const letters = ['A', 'B', 'C', 'D'];
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-1 gap-3';
+
+        q.options.forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.value = opt;
+          btn.className = 'option-btn w-full text-left px-4 py-3.5 rounded-2xl bg-white border-2 border-amber-200 hover:border-indigo-700 hover:bg-amber-50/70 font-semibold text-slate-800 transition flex items-center gap-3 cursor-pointer';
+          btn.innerHTML = `
+            <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-950 font-wizard font-extrabold text-xs flex items-center justify-center shrink-0">${letters[i]}</span>
+            <span>${opt}</span>
+          `;
+          btn.addEventListener('click', () => handleChoiceAttempt(opt, btn));
+          grid.appendChild(btn);
+        });
+        answerArea.appendChild(grid);
+
+      } else if (q.type === 'tf') {
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-2 gap-4';
+
+        ['True', 'False'].forEach((val) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.value = val;
+          btn.className = 'option-btn py-5 px-6 rounded-2xl bg-white border-2 border-amber-200 hover:border-indigo-700 hover:bg-amber-50/70 font-wizard font-extrabold text-lg text-slate-800 transition flex flex-col items-center justify-center gap-1 cursor-pointer';
+          btn.innerHTML = `
+            <span class="text-2xl">${val === 'True' ? '⚡' : '🐍'}</span>
+            <span>${val}</span>
+          `;
+          btn.addEventListener('click', () => handleChoiceAttempt(val, btn));
+          grid.appendChild(btn);
+        });
+        answerArea.appendChild(grid);
+
+      } else if (q.type === 'blank') {
+        const form = document.createElement('form');
+        form.className = 'flex flex-col sm:flex-row gap-3';
+        form.innerHTML = `
+          <input
+            type="text"
+            id="blank-input"
+            autocomplete="off"
+            placeholder="Inscribe your incantation..."
+            class="flex-1 px-4 py-3.5 rounded-2xl bg-white border-2 border-amber-300 focus:border-indigo-700 focus:outline-none font-bold text-slate-900"
+          />
+          <button
+            type="submit"
+            id="blank-submit-btn"
+            class="bg-indigo-950 hover:bg-indigo-900 text-amber-300 border border-amber-400/50 font-wizard font-bold px-6 py-3.5 rounded-2xl transition cursor-pointer"
+          >
+            Cast Spell
+          </button>
+        `;
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const input = document.getElementById('blank-input');
+          const userVal = input.value.trim();
+          if (!userVal || questionResolved) return;
+          handleBlankAttempt(userVal, input);
+        });
+        answerArea.appendChild(form);
+        setTimeout(() => document.getElementById('blank-input')?.focus(), 50);
+      }
+    }
+
+    // ==========================================
+    // 7. HANDLE WAND CASTS (2x ATTEMPT LOGIC)
+    // ==========================================
+    function handleChoiceAttempt(selectedValue, btnElement) {
+      if (questionResolved) return;
+      const q = QUESTIONS[currentIndex];
+      const isCorrect = selectedValue.toLowerCase() === q.answer.toLowerCase();
+
+      if (isCorrect) {
+        const pointsEarned = attemptsLeft === 2 ? 10 : 5;
+        score += pointsEarned;
+        correctCount++;
+        displayScore.textContent = `${score} pts`;
+
+        btnElement.className = 'option-btn w-full text-left px-4 py-3.5 rounded-2xl border-2 border-emerald-600 bg-emerald-50 font-bold text-emerald-950 flex items-center gap-3';
+        disableAllInputs();
+        showFeedback(
+          true,
+          `Brilliant Spellwork! (+${pointsEarned} Points to ${currentClass})`,
+          q.explanation
+        );
+        recordAndUnlock(true, selectedValue);
+      } else {
+        attemptsLeft--;
+        updateAttemptsUI();
+
+        btnElement.disabled = true;
+        btnElement.className = 'option-btn w-full text-left px-4 py-3.5 rounded-2xl border-2 border-rose-300 bg-rose-50/80 font-semibold text-rose-400 line-through flex items-center gap-3 cursor-not-allowed animate-shake';
+
+        if (attemptsLeft > 0) {
+          showFeedback(
+            false,
+            'Spell Backfired — 1 Wand Cast Remaining!',
+            'Steady your wand, read the scroll carefully, and try one more time.'
+          );
+        } else {
+          disableAllInputs();
+          highlightCorrectOption(q.answer);
+          showFeedback(
+            false,
+            `Out of Wand Casts! Correct Spell: "${q.answer}"`,
+            q.explanation
+          );
+          recordAndUnlock(false, selectedValue);
+        }
+      }
+    }
+
+    function handleBlankAttempt(userVal, inputEl) {
+      if (questionResolved) return;
+      const q = QUESTIONS[currentIndex];
+      const isCorrect = userVal.toLowerCase() === q.answer.toLowerCase();
+
+      if (isCorrect) {
+        const pointsEarned = attemptsLeft === 2 ? 10 : 5;
+        score += pointsEarned;
+        correctCount++;
+        displayScore.textContent = `${score} pts`;
+
+        inputEl.disabled = true;
+        inputEl.className = 'flex-1 px-4 py-3.5 rounded-2xl border-2 border-emerald-600 bg-emerald-50 font-bold text-emerald-950';
+        document.getElementById('blank-submit-btn').disabled = true;
+
+        showFeedback(
+          true,
+          `+${pointsEarned} Points to ${currentClass}!`,
+          q.explanation
+        );
+        recordAndUnlock(true, userVal);
+      } else {
+        attemptsLeft--;
+        updateAttemptsUI();
+        inputEl.classList.add('border-rose-400', 'bg-rose-50', 'animate-shake');
+        setTimeout(() => inputEl.classList.remove('animate-shake'), 450);
+
+        if (attemptsLeft > 0) {
+          inputEl.value = '';
+          inputEl.focus();
+          showFeedback(
+            false,
+            `"${userVal}" fizzled out — 1 Wand Cast Remaining!`,
+            'Check your spelling, tense, or word form and cast again.'
+          );
+        } else {
+          inputEl.disabled = true;
+          document.getElementById('blank-submit-btn').disabled = true;
+          showFeedback(
+            false,
+            `Out of Wand Casts! Correct Answer: "${q.answer}"`,
+            q.explanation
+          );
+          recordAndUnlock(false, userVal);
+        }
+      }
+    }
+
+    function disableAllInputs() {
+      document.querySelectorAll('.option-btn').forEach(b => {
+        b.disabled = true;
+        b.classList.remove('hover:border-indigo-700', 'hover:bg-amber-50/70', 'cursor-pointer');
+      });
+    }
+
+    function highlightCorrectOption(correctAnswer) {
+      document.querySelectorAll('.option-btn').forEach(b => {
+        if (b.dataset.value && b.dataset.value.toLowerCase() === correctAnswer.toLowerCase()) {
+          b.className = 'option-btn w-full text-left px-4 py-3.5 rounded-2xl border-2 border-emerald-600 bg-emerald-50 font-bold text-emerald-950 flex items-center gap-3';
+        }
+      });
+    }
+
+    function showFeedback(isSuccess, title, message) {
+      feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-950', 'bg-rose-50', 'border-rose-300', 'text-rose-950');
+      if (isSuccess) {
+        feedbackBox.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-950');
+        feedbackIcon.textContent = '✨';
+      } else {
+        feedbackBox.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-950');
+        feedbackIcon.textContent = '🦉';
+      }
+      feedbackTitle.textContent = title;
+      feedbackMessage.textContent = message;
+    }
+
+    function recordAndUnlock(isCorrect, userAnswer) {
+      questionResolved = true;
+      const q = QUESTIONS[currentIndex];
+      userHistory.push({
+        num: q.id,
+        question: q.question,
+        userAnswer: userAnswer,
+        correctAnswer: q.answer,
+        isCorrect: isCorrect
+      });
+
+      lockNotice.classList.add('hidden');
+      nextBtn.disabled = false;
+      nextBtn.className = 'ml-auto px-6 py-3 rounded-xl font-wizard font-bold text-sm transition cursor-pointer bg-indigo-950 hover:bg-indigo-900 text-amber-300 border border-amber-400/50 shadow-md';
+    }
+
+    // ==========================================
+    // 8. NEXT TRIAL & END SCREEN
+    // ==========================================
+    nextBtn.addEventListener('click', () => {
+      if (!questionResolved) return;
+      currentIndex++;
+      if (currentIndex < QUESTIONS.length) {
+        loadQuestion();
+      } else {
+        showResults();
+      }
+    });
+
+    function showResults() {
+      screenGame.classList.add('hidden');
+      screenResults.classList.remove('hidden');
+
+      const updatedBoard = savePlayerScore(currentUser, currentClass, score, correctCount);
+      const rankIndex = updatedBoard.findIndex(
+        u => u.username.toLowerCase() === currentUser.toLowerCase() && u.studentClass === currentClass
+      );
+
+      document.getElementById('result-subtitle').textContent = `Mischief Managed, ${currentUser} (${currentClass})! Behold your standing in the Great Hall.`;
+      document.getElementById('final-score').textContent = `${score} pts`;
+      document.getElementById('final-correct').textContent = `${correctCount}/20`;
+      document.getElementById('final-rank').textContent = `#${rankIndex + 1}`;
+
+      renderLeaderboard(document.getElementById('final-leaderboard-list'), currentUser, currentClass);
+
+      const reviewList = document.getElementById('review-list');
+      reviewList.innerHTML = userHistory.map(item => `
+        <div class="p-3 rounded-xl border ${item.isCorrect ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/70 border-rose-200'}">
+          <div class="flex items-center justify-between font-bold text-xs mb-1">
+            <span class="font-wizard">Trial ${item.num}</span>
+            <span class="${item.isCorrect ? 'text-emerald-800' : 'text-rose-800'}">
+              ${item.isCorrect ? '✨ Mastered' : '💨 Missed'}
+            </span>
+          </div>
+          <p class="text-slate-800 text-xs mb-1.5">${item.question}</p>
+          <div class="text-xs">
+            <span class="text-slate-500">Your spell:</span> <strong class="text-slate-900">${item.userAnswer}</strong>
+            ${!item.isCorrect ? ` • <span class="text-emerald-800">Correct: <strong>${item.correctAnswer}</strong></span>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('play-again-btn').addEventListener('click', () => {
+      screenResults.classList.add('hidden');
+      headerStats.classList.add('hidden');
+      screenLogin.classList.remove('hidden');
+      usernameInput.value = '';
+      classSelect.selectedIndex = 0;
+      renderLeaderboard(loginLeaderboardList);
+    });
+  </script>
+</body>
+</html>
